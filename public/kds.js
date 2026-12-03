@@ -71,7 +71,8 @@
     const need = soundOn && !audioReady;
     soundBtn.classList.toggle("on", soundOn && audioReady);
     soundBtn.classList.toggle("need", need);
-    soundBtn.textContent = need ? "🔇 Tap to enable sound"
+    document.body.classList.toggle("sound-locked", need);   // cả thanh trên cùng đỏ nhấp nháy
+    soundBtn.textContent = need ? "🔇 NO SOUND – tap screen"
                          : (soundOn ? "🔊 Sound: On" : "🔇 Sound: Off");
     soundBtn.title = "Tap to hear the chime · hold to mute/unmute";
   }
