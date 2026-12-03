@@ -177,7 +177,10 @@
   setInterval(() => {
     fetch(location.pathname, { cache: "no-store" }).then(r => r.text()).then(html => {
       const m = html.match(/kds\.js\?v=([0-9A-Za-z]+)/);
-      if (m && MY_VER && m[1] !== MY_VER) location.reload();
+      // Chỉ tải lại lúc 3h–5h sáng (quán đóng): tải lại giữa ca = iPad chặn tiếng
+      // tới khi có người chạm -> mất chuông. Bản mới sẽ được nhận vào sáng hôm sau.
+      const h = new Date().getHours();
+      if (m && MY_VER && m[1] !== MY_VER && h >= 3 && h < 5) location.reload();
     }).catch(() => {});
   }, 3 * 60 * 1000);
 
